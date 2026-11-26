@@ -1,0 +1,15 @@
+"""Ejercicio 3: pedir el código de descuento controlando errores."""
+
+
+def pedir_codigo() -> int:
+    codigo = None
+    while codigo is None:
+        try:
+            codigo = int(input("Código de descuento: "))
+        except ValueError:
+            print("Error: el código debe ser un número entero")
+    return codigo
+
+
+if __name__ == "__main__":
+    print(f"Código válido: {pedir_codigo()}")

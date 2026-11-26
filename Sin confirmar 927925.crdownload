@@ -1,0 +1,10 @@
+"""Ejercicio 8a: control del valor de 'disponibles' con assert."""
+
+
+def comprobar_disponibles(disponibles: int) -> None:
+    assert disponibles >= 0, "El número de entradas disponibles no puede ser negativo"
+
+
+if __name__ == "__main__":
+    comprobar_disponibles(5)    # correcto
+    comprobar_disponibles(-1)   # lanza AssertionError

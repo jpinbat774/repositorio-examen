@@ -1,0 +1,19 @@
+"""Ejercicio 4: pedir una cantidad (entero positivo)."""
+
+
+def pedir_cantidad(num: str) -> str:
+    while True:
+        try:
+            if not num.isdigit():
+                raise ValueError("Debe ser un número entero")
+            if int(num) <= 0:
+                raise ValueError("Debe ser positivo entero")
+            print(f"{num}")
+            return num
+        except ValueError as error:
+            print(f"Error: {error}")
+            num = input("Introduzca un número: ")
+
+
+if __name__ == "__main__":
+    pedir_cantidad(input("Introduzca un número: "))

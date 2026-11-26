@@ -1,0 +1,17 @@
+"""Ejercicio 5: confirmar una reserva (hasta 5 intentos)."""
+
+
+def confirmar_reserva(reserva: bool, respuesta: str) -> bool:
+    for i in range(5):
+        respuesta = input("¿Confirmas la reserva? ")
+        if respuesta.lower() == "s":
+            reserva = True
+            return True
+        if respuesta.lower() == "n" or i == 4:
+            reserva = False
+            return False
+    return reserva
+
+
+if __name__ == "__main__":
+    print(confirmar_reserva(False, ""))

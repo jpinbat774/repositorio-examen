@@ -1,0 +1,25 @@
+"""Ejercicio 10: filtrar referencias de reservas."""
+
+
+def filtrar_referencias(referencia: str) -> list[str]:
+    """
+    referencia: str = input()  | Referencia de la reserva
+    valido: bool = True        | Por defecto True, para pedir más de 1
+    Se establecen las condiciones para que se cierre el bucle de pedir
+    referencias.
+    """
+    cadena: list[str] = []
+    valido: bool = True
+    while valido == True:
+        referencia = input("Introduzca la referencia: ")
+        if referencia == "":
+            raise ValueError("Error: se han encontrado referencias de reservas vacías")
+        if referencia[0].isdigit() == True:
+            valido = False
+        else:
+            cadena.append(referencia)
+    return cadena
+
+
+if __name__ == "__main__":
+    print(filtrar_referencias(""))

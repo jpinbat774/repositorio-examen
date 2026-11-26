@@ -1,0 +1,18 @@
+"""Ejercicio 6b: reservar entradas con aviso (logging.warning)."""
+import logging
+
+
+def reservar_entradas(cantidad: int, disponibles: int) -> int:
+    while disponibles > 0:
+        cantidad = int(input("¿Cuántas entradas quieres? "))
+        if cantidad <= disponibles:
+            disponibles = disponibles - cantidad
+        else:
+            print("No hay suficientes entradas disponibles")
+        if disponibles < 5:
+            logging.warning("Quedan las últimas %d entradas", disponibles)
+    return disponibles
+
+
+if __name__ == "__main__":
+    reservar_entradas(0, 10)
